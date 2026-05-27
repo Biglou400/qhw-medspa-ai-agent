@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QHW MEDSPA - Staff Admin Panel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --qhw-gold: #D4AF37;
+            --qhw-cream: #F5F5DC;
+            --qhw-dark: #1a1a1a;
+            --qhw-black: #000000;
+            --qhw-white: #ffffff;
+            --qhw-gray: #333333;
+            --qhw-green: #28a745;
+            --qhw-red: #dc3545;
+            --qhw-blue: #007bff;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--qhw-black) 0%, var(--qhw-gray) 100%);
+            min-height: 100vh;
+            color: var(--qhw-white);
+        }
+        
+        .top-bar {
+            background: var(--qhw-black);
+            border-bottom: 3px solid var(--qhw-gold);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo {
+            height: 60px;
+            width: auto;
+        }
+        
+        .brand-name {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--qhw-white);
+            letter-spacing: 2px;
+        }
+        
+        .staff-badge {
+            background: var(--qhw-gold);
+            color: var(--qhw-black);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .welcome-text {
+            color: var(--qhw-cream);
+            font-size: 1.1em;
+        }
+        
+        .btn-logout {
+            background: var(--qhw-red);
+            color: var(--qhw-white);
+            padding: 8px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(26, 26, 26, 0.9) 100%);
+            border: 2px solid var(--qhw-gold);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 2.2em;
+            color: var(--qhw-gold);
+            margin-bottom: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--qhw-gold);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            color: var(--qhw-gold);
+            font-weight: 700;
+        }
+        
+        .stat-label {
+            color: var(--qhw-cream);
+            margin-top: 5px;
+            font-size: 0.95em;
+        }
+        
+        .tabs {
+            display: flex;
+            background: var(--qhw-dark);
+            border: 2px solid var(--qhw-gold);
+            border-radius: 10px 10px 0 0;
+            overflow-x: auto;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1.05em;
+            font-weight: 600;
+            color: var(--qhw-cream);
+            transition: all 0.3s;
+            white-space: nowrap;
+            flex: 1 1 auto;
+            min-width: 180px;
+        }
+        
+        .tab:hover { 
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--qhw-gold);
+        }
+        
+        .tab.active {
+            background: var(--qhw-gold);
+            color: var(--qhw-black);
+            font-weight: 700;
+        }
+        
+        .tab-content { 
+            display: none; 
+            background: var(--qhw-dark);
+            border: 2px solid var(--qhw-gold);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            padding: 30px;
+        }
+        
+        .tab-content.active { display: block; }
+        
+        .section {
+            background: rgba(26, 26, 26, 0.6);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--qhw-gold);
+        }
+        
+        .section h3 {
+            color: var(--qhw-gold);
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid var(--qhw-gold);
+            padding-bottom: 10px;
+        }
+        
+        .message-item {
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 4px solid var(--qhw-blue);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .message-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-left-color: var(--qhw-gold);
+        }
+        
+        .message-item.unread {
+            border-left-color: var(--qhw-gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .message-item.urgent {
+            border-left-color: var(--qhw-red);
+            background: rgba(220, 53, 69, 0.1);
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .message-from {
+            color: var(--qhw-gold);
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+        
+        .message-time {
+            color: var(--qhw-cream);
+            font-size: 0.9em;
+        }
+        
+        .message-subject {
+            color: var(--qhw-white);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+        
+        .message-preview {
+            color: var(--qhw-cream);
+            line-height: 1.6;
+        }
+        
+        .message-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: var(--qhw-gold);
+            color: var(--qhw-black);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-success {
+            background: var(--qhw-green);
+            color: var(--qhw-white);
+        }
+        
+        .btn-danger {
+            background: var(--qhw-red);
+            color: var(--qhw-white);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--qhw-cream);
+            border: 2px solid var(--qhw-gold);
+        }
+        
+        .document-item {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--qhw-gold);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .document-info h4 {
+            color: var(--qhw-gold);
+            margin-bottom: 8px;
+        }
+        
+        .document-meta {
+            color: var(--qhw-cream);
+            font-size: 0.9em;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .badge-pending {
+            background: var(--qhw-gold);
+            color: var(--qhw-black);
+        }
+        
+        .badge-approved {
+            background: var(--qhw-green);
+            color: var(--qhw-white);
+        }
+        
+        .badge-urgent {
+            background: var(--qhw-red);
+            color: var(--qhw-white);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--qhw-gold);
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--qhw-gold);
+            border-radius: 8px;
+            font-size: 1em;
+            color: var(--qhw-white);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: var(--qhw-dark);
+            border: 3px solid var(--qhw-gold);
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--qhw-gold);
+            padding-bottom: 15px;
+        }
+        
+        .modal-header h2 {
+            color: var(--qhw-gold);
+            font-size: 1.8em;
+        }
+        
+        .close-modal {
+            background: var(--qhw-red);
+            color: var(--qhw-white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+        
+        .patient-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--qhw-gold);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+        
+        .patient-card h4 {
+            color: var(--qhw-gold);
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        
+        .patient-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            color: var(--qhw-cream);
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                width: 100%;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo-section">
+            <img src="/logo.webp" alt="QHW MEDSPA Logo" class="logo">
+            <div class="brand-name">QHW MEDSPA</div>
+            <div class="staff-badge">STAFF ADMIN PANEL</div>
+        </div>
+        <div class="user-info">
+            <span class="welcome-text">Welcome, <span id="staffName">Staff Member</span></span>
+            <button class="btn-logout">Logout</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="hero">
+            <h1>Staff Administration Dashboard</h1>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="unreadMessages">0</div>
+                    <div class="stat-label">Unread Messages</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingDocs">0</div>
+                    <div class="stat-label">Pending Documents</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="refillRequests">0</div>
+                    <div class="stat-label">Refill Requests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="todayAppts">0</div>
+                    <div class="stat-label">Today's Appointments</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('messages')">💬 Patient Messages</button>
+            <button class="tab" onclick="showTab('documents')">📄 Documents</button>
+            <button class="tab" onclick="showTab('appointments')">📅 Appointments</button>
+            <button class="tab" onclick="showTab('refills')">💊 Refill Requests</button>
+            <button class="tab" onclick="showTab('forms')">📋 Forms</button>
+            <button class="tab" onclick="showTab('patients')">👥 Patients</button>
+        </div>
+        
+        <!-- Messages Tab -->
+        <div id="messages" class="tab-content active">
+            <div class="section">
+                <h3>💬 Patient Messages</h3>
+                <div id="messagesList">
+                    <p style="color: var(--qhw-cream);">Loading messages...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Documents Tab -->
+        <div id="documents" class="tab-content">
+            <div class="section">
+                <h3>📄 Patient Documents for Review</h3>
+                <div id="documentsList">
+                    <p style="color: var(--qhw-cream);">Loading documents...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Appointments Tab -->
+        <div id="appointments" class="tab-content">
+            <div class="section">
+                <h3>📅 Appointment Requests</h3>
+                <div id="appointmentsList">
+                    <p style="color: var(--qhw-cream);">Loading appointments...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Refills Tab -->
+        <div id="refills" class="tab-content">
+            <div class="section">
+                <h3>💊 Medication Refill Requests</h3>
+                <div id="refillsList">
+                    <p style="color: var(--qhw-cream);">Loading refill requests...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Forms Tab -->
+        <div id="forms" class="tab-content">
+            <div class="section">
+                <h3>📋 Submitted Patient Forms</h3>
+                <div id="formsList">
+                    <p style="color: var(--qhw-cream);">Loading forms...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Patients Tab -->
+        <div id="patients" class="tab-content">
+            <div class="section">
+                <h3>👥 Patient Directory</h3>
+                <div id="patientsList">
+                    <p style="color: var(--qhw-cream);">Loading patients...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Reply Modal -->
+    <div id="replyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reply to Patient</h2>
+                <button class="close-modal" onclick="closeModal('replyModal')">×</button>
+            </div>
+            <div class="form-group">
+                <label>Patient:</label>
+                <input type="text" id="replyPatient" readonly>
+            </div>
+            <div class="form-group">
+                <label>Subject:</label>
+                <input type="text" id="replySubject">
+            </div>
+            <div class="form-group">
+                <label>Your Reply:</label>
+                <textarea id="replyMessage" placeholder="Type your reply here..."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="sendReply()">Send Reply</button>
+            <button class="btn btn-secondary" onclick="closeModal('replyModal')">Cancel</button>
+        </div>
+    </div>
+    
+    <script>
+        const API_URL = window.location.origin;
+        let currentMessageId = null;
+        
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Load data for the tab
+            switch(tabName) {
+                case 'messages':
+                    loadAllMessages();
+                    break;
+                case 'documents':
+                    loadAllDocuments();
+                    break;
+                case 'appointments':
+                    loadAllAppointments();
+                    break;
+                case 'refills':
+                    loadRefillRequests();
+                    break;
+                case 'forms':
+                    loadAllForms();
+                    break;
+                case 'patients':
+                    loadAllPatients();
+                    break;
+            }
+        }
+        
+        async function loadAllMessages() {
+            const messagesList = document.getElementById('messagesList');
+            messagesList.innerHTML = '<p style="color: var(--qhw-cream);">Loading messages...</p>';
+            
+            try {
+                // In production, this would fetch all patient messages
+                // For now, showing sample data
+                const sampleMessages = [
+                    {
+                        id: 1,
+                        patient: 'Sarah Johnson',
+                        patient_id: 1,
+                        subject: 'Question about Botox treatment',
+                        message: 'I have a question about the Botox treatment I received last week...',
+                        time: '2 hours ago',
+                        unread: true,
+                        priority: 'normal'
+                    },
+                    {
+                        id: 2,
+                        patient: 'Mike Davis',
+                        patient_id: 2,
+                        subject: 'Medication Refill Request',
+                        message: 'I need a refill on my weight loss medication...',
+                        time: '5 hours ago',
+                        unread: true,
+                        priority: 'high'
+                    }
+                ];
+                
+                let html = '';
+                sampleMessages.forEach(msg => {
+                    const unreadClass = msg.unread ? 'unread' : '';
+                    const urgentClass = msg.priority === 'high' ? 'urgent' : '';
+                    html += `
+                        <div class="message-item ${unreadClass} ${urgentClass}">
+                            <div class="message-header">
+                                <span class="message-from">${msg.patient}</span>
+                                <span class="message-time">${msg.time}</span>
+                            </div>
+                            <div class="message-subject">${msg.subject}
+                                ${msg.unread ? '<span class="badge badge-pending">NEW</span>' : ''}
+                                ${msg.priority === 'high' ? '<span class="badge badge-urgent">URGENT</span>' : ''}
+                            </div>
+                            <div class="message-preview">${msg.message}</div>
+                            <div class="message-actions">
+                                <button class="btn btn-primary" onclick="openReplyModal(${msg.id}, '${msg.patient}', '${msg.subject}')">Reply</button>
+                                <button class="btn btn-secondary" onclick="viewPatient(${msg.patient_id})">View Patient</button>
+                                <button class="btn btn-secondary" onclick="markAsRead(${msg.id})">Mark as Read</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                messagesList.innerHTML = html || '<p style="color: var(--qhw-cream);">No messages</p>';
+            } catch (error) {
+                messagesList.innerHTML = `<p style="color: var(--qhw-red);">Error loading messages: ${error.message}</p>`;
+            }
+        }
+        
+        async function loadAllDocuments() {
+            const documentsList = document.getElementById('documentsList');
+            documentsList.innerHTML = '<p style="color: var(--qhw-cream);">Loading documents...</p>';
+            
+            const sampleDocs = [
+                {
+                    id: 1,
+                    patient: 'Sarah Johnson',
+                    type: 'Medical Records',
+                    filename: 'medical_history.pdf',
+                    uploaded: '1 day ago',
+                    status: 'pending'
+                },
+                {
+                    id: 2,
+                    patient: 'Mike Davis',
+                    type: 'Insurance Card',
+                    filename: 'insurance_front.jpg',
+                    uploaded: '3 hours ago',
+                    status: 'pending'
+                }
+            ];
+            
+            let html = '';
+            sampleDocs.forEach(doc => {
+                html += `
+                    <div class="document-item">
+                        <div class="document-info">
+                            <h4>${doc.patient} - ${doc.type}</h4>
+                            <div class="document-meta">
+                                File: ${doc.filename} | Uploaded: ${doc.uploaded}
+                                <span class="badge badge-${doc.status}">${doc.status.toUpperCase()}</span>
+                            </div>
+                        </div>
+                        <div class="message-actions">
+                            <button class="btn btn-primary" onclick="viewDocument(${doc.id})">View</button>
+                            <button class="btn btn-success" onclick="approveDocument(${doc.id})">Approve</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            documentsList.innerHTML = html || '<p style="color: var(--qhw-cream);">No pending documents</p>';
+        }
+        
+        async function loadAllAppointments() {
+            const appointmentsList = document.getElementById('appointmentsList');
+            appointmentsList.innerHTML = '<p style="color: var(--qhw-cream);">Loading appointments...</p>';
+            
+            const sampleAppts = [
+                {
+                    id: 1,
+                    patient: 'Sarah Johnson',
+                    type: 'Botox/Fillers',
+                    date: '2025-10-30',
+                    time: '10:00 AM',
+                    status: 'pending'
+                },
+                {
+                    id: 2,
+                    patient: 'Mike Davis',
+                    type: 'Weight Loss Consultation',
+                    date: '2025-10-29',
+                    time: '2:00 PM',
+                    status: 'confirmed'
+                }
+            ];
+            
+            let html = '';
+            sampleAppts.forEach(appt => {
+                html += `
+                    <div class="patient-card">
+                        <h4>${appt.patient}</h4>
+                        <div class="patient-info">
+                            <div><strong>Type:</strong> ${appt.type}</div>
+                            <div><strong>Date:</strong> ${appt.date}</div>
+                            <div><strong>Time:</strong> ${appt.time}</div>
+                            <div><strong>Status:</strong> <span class="badge badge-${appt.status === 'confirmed' ? 'approved' : 'pending'}">${appt.status.toUpperCase()}</span></div>
+                        </div>
+                        <div class="message-actions" style="margin-top: 15px;">
+                            <button class="btn btn-success" onclick="confirmAppointment(${appt.id})">Confirm</button>
+                            <button class="btn btn-primary" onclick="rescheduleAppointment(${appt.id})">Reschedule</button>
+                            <button class="btn btn-danger" onclick="cancelAppointment(${appt.id})">Cancel</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            appointmentsList.innerHTML = html || '<p style="color: var(--qhw-cream);">No appointments</p>';
+        }
+        
+        async function loadRefillRequests() {
+            const refillsList = document.getElementById('refillsList');
+            refillsList.innerHTML = '<p style="color: var(--qhw-cream);">Loading refill requests...</p>';
+            
+            const sampleRefills = [
+                {
+                    id: 1,
+                    patient: 'Mike Davis',
+                    medication: 'Semaglutide',
+                    lastFilled: '2025-09-28',
+                    requestDate: '2025-10-27',
+                    status: 'pending'
+                }
+            ];
+            
+            let html = '';
+            sampleRefills.forEach(refill => {
+                html += `
+                    <div class="patient-card">
+                        <h4>${refill.patient}</h4>
+                        <div class="patient-info">
+                            <div><strong>Medication:</strong> ${refill.medication}</div>
+                            <div><strong>Last Filled:</strong> ${refill.lastFilled}</div>
+                            <div><strong>Requested:</strong> ${refill.requestDate}</div>
+                            <div><strong>Status:</strong> <span class="badge badge-pending">${refill.status.toUpperCase()}</span></div>
+                        </div>
+                        <div class="message-actions" style="margin-top: 15px;">
+                            <button class="btn btn-success" onclick="approveRefill(${refill.id})">Approve</button>
+                            <button class="btn btn-danger" onclick="denyRefill(${refill.id})">Deny</button>
+                            <button class="btn btn-secondary" onclick="contactPatient(${refill.id})">Contact Patient</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            refillsList.innerHTML = html || '<p style="color: var(--qhw-cream);">No refill requests</p>';
+        }
+        
+        async function loadAllForms() {
+            const formsList = document.getElementById('formsList');
+            formsList.innerHTML = '<p style="color: var(--qhw-cream);">Loading forms...</p>';
+            
+            const sampleForms = [
+                {
+                    id: 1,
+                    patient: 'Sarah Johnson',
+                    type: 'Medical History Form',
+                    submitted: '2025-10-26',
+                    status: 'submitted'
+                }
+            ];
+            
+            let html = '';
+            sampleForms.forEach(form => {
+                html += `
+                    <div class="document-item">
+                        <div class="document-info">
+                            <h4>${form.patient} - ${form.type}</h4>
+                            <div class="document-meta">
+                                Submitted: ${form.submitted}
+                                <span class="badge badge-pending">${form.status.toUpperCase()}</span>
+                            </div>
+                        </div>
+                        <div class="message-actions">
+                            <button class="btn btn-primary" onclick="viewForm(${form.id})">Review Form</button>
+                            <button class="btn btn-success" onclick="approveForm(${form.id})">Approve</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            formsList.innerHTML = html || '<p style="color: var(--qhw-cream);">No submitted forms</p>';
+        }
+        
+        async function loadAllPatients() {
+            const patientsList = document.getElementById('patientsList');
+            patientsList.innerHTML = '<p style="color: var(--qhw-cream);">Loading patients...</p>';
+            
+            const samplePatients = [
+                {
+                    id: 1,
+                    name: 'Sarah Johnson',
+                    email: 'sarah.j@email.com',
+                    phone: '(801) 555-0123',
+                    lastVisit: '2025-10-20'
+                },
+                {
+                    id: 2,
+                    name: 'Mike Davis',
+                    email: 'mike.d@email.com',
+                    phone: '(801) 555-0456',
+                    lastVisit: '2025-10-15'
+                }
+            ];
+            
+            let html = '';
+            samplePatients.forEach(patient => {
+                html += `
+                    <div class="patient-card">
+                        <h4>${patient.name}</h4>
+                        <div class="patient-info">
+                            <div><strong>Email:</strong> ${patient.email}</div>
+                            <div><strong>Phone:</strong> ${patient.phone}</div>
+                            <div><strong>Last Visit:</strong> ${patient.lastVisit}</div>
+                        </div>
+                        <div class="message-actions" style="margin-top: 15px;">
+                            <button class="btn btn-primary" onclick="viewPatientDetails(${patient.id})">View Details</button>
+                            <button class="btn btn-secondary" onclick="viewProgress(${patient.id})">View Progress</button>
+                            <button class="btn btn-secondary" onclick="messagePatient(${patient.id})">Send Message</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            patientsList.innerHTML = html || '<p style="color: var(--qhw-cream);">No patients</p>';
+        }
+        
+        function openReplyModal(messageId, patientName, subject) {
+            currentMessageId = messageId;
+            document.getElementById('replyPatient').value = patientName;
+            document.getElementById('replySubject').value = 'RE: ' + subject;
+            document.getElementById('replyMessage').value = '';
+            document.getElementById('replyModal').classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        async function sendReply() {
+            const message = document.getElementById('replyMessage').value;
+            if (!message) {
+                alert('Please enter a message');
+                return;
+            }
+            
+            // In production, send via API
+            alert('Reply sent successfully!');
+            closeModal('replyModal');
+            loadAllMessages();
+        }
+        
+        function markAsRead(id) {
+            alert('Message marked as read');
+            loadAllMessages();
+        }
+        
+        function viewDocument(id) {
+            alert('Opening document viewer...');
+        }
+        
+        function approveDocument(id) {
+            if (confirm('Approve this document?')) {
+                alert('Document approved');
+                loadAllDocuments();
+            }
+        }
+        
+        function confirmAppointment(id) {
+            if (confirm('Confirm this appointment?')) {
+                alert('Appointment confirmed');
+                loadAllAppointments();
+            }
+        }
+        
+        function rescheduleAppointment(id) {
+            alert('Opening reschedule dialog...');
+        }
+        
+        function cancelAppointment(id) {
+            if (confirm('Cancel this appointment?')) {
+                alert('Appointment cancelled');
+                loadAllAppointments();
+            }
+        }
+        
+        function approveRefill(id) {
+            if (confirm('Approve this refill request?')) {
+                alert('Refill approved');
+                loadRefillRequests();
+            }
+        }
+        
+        function denyRefill(id) {
+            if (confirm('Deny this refill request?')) {
+                alert('Refill denied');
+                loadRefillRequests();
+            }
+        }
+        
+        function viewForm(id) {
+            alert('Opening form viewer...');
+        }
+        
+        function approveForm(id) {
+            if (confirm('Approve this form?')) {
+                alert('Form approved');
+                loadAllForms();
+            }
+        }
+        
+        function viewPatientDetails(id) {
+            alert('Opening patient details...');
+        }
+        
+        function viewProgress(id) {
+            window.open(`/dashboard?patient=${id}`, '_blank');
+        }
+        
+        function messagePatient(id) {
+            alert('Opening message composer...');
+        }
+        
+        function viewPatient(id) {
+            viewPatientDetails(id);
+        }
+        
+        function contactPatient(id) {
+            alert('Opening contact dialog...');
+        }
+        
+        // Load initial data
+        window.addEventListener('load', function() {
+            loadAllMessages();
+            
+            // Update stats (sample data)
+            document.getElementById('unreadMessages').textContent = '2';
+            document.getElementById('pendingDocs').textContent = '2';
+            document.getElementById('refillRequests').textContent = '1';
+            document.getElementById('todayAppts').textContent = '5';
+        });
+    </script>
+</body>
+</html>
+

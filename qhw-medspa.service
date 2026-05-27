@@ -1,0 +1,33 @@
+[Unit]
+Description=QHW MEDSPA AI Agent - Medical Spa Management System
+After=network.target
+
+[Service]
+Type=forking
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/qhw_medspa_ai_agent
+Environment="PYTHONPATH=/home/ubuntu/qhw_medspa_ai_agent"
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"
+
+# Start command
+ExecStart=/home/ubuntu/qhw_medspa_ai_agent/start_production.sh
+
+# Stop command
+ExecStop=/home/ubuntu/qhw_medspa_ai_agent/stop_production.sh
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=append:/home/ubuntu/qhw_medspa_ai_agent/logs/systemd.log
+StandardError=append:/home/ubuntu/qhw_medspa_ai_agent/logs/systemd_error.log
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+

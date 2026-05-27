@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QHW MEDSPA - User Management</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --qhw-gold: #D4AF37;
+            --qhw-cream: #F5F5DC;
+            --qhw-dark: #1a1a1a;
+            --qhw-black: #000000;
+            --qhw-white: #ffffff;
+            --qhw-gray: #333333;
+            --qhw-green: #28a745;
+            --qhw-red: #dc3545;
+            --qhw-blue: #007bff;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--qhw-black) 0%, var(--qhw-gray) 100%);
+            min-height: 100vh;
+            color: var(--qhw-white);
+        }
+        
+        .top-bar {
+            background: var(--qhw-black);
+            border-bottom: 3px solid var(--qhw-gold);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo {
+            height: 60px;
+            width: auto;
+        }
+        
+        .brand-name {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--qhw-white);
+            letter-spacing: 2px;
+        }
+        
+        .admin-badge {
+            background: var(--qhw-red);
+            color: var(--qhw-white);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.15) 0%, rgba(26, 26, 26, 0.9) 100%);
+            border: 2px solid var(--qhw-gold);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 2.2em;
+            color: var(--qhw-gold);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--qhw-gold);
+            border-radius: 25px;
+            color: var(--qhw-white);
+            font-size: 1em;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: var(--qhw-gold);
+            color: var(--qhw-black);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-success {
+            background: var(--qhw-green);
+            color: var(--qhw-white);
+        }
+        
+        .btn-danger {
+            background: var(--qhw-red);
+            color: var(--qhw-white);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--qhw-cream);
+            border: 2px solid var(--qhw-gold);
+        }
+        
+        .users-table {
+            background: var(--qhw-dark);
+            border: 2px solid var(--qhw-gold);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background: rgba(212, 175, 55, 0.2);
+        }
+        
+        th {
+            padding: 15px;
+            text-align: left;
+            color: var(--qhw-gold);
+            font-weight: 700;
+            border-bottom: 2px solid var(--qhw-gold);
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--qhw-cream);
+        }
+        
+        tr:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .badge-admin {
+            background: var(--qhw-red);
+            color: var(--qhw-white);
+        }
+        
+        .badge-physician {
+            background: var(--qhw-blue);
+            color: var(--qhw-white);
+        }
+        
+        .badge-clinician {
+            background: var(--qhw-green);
+            color: var(--qhw-white);
+        }
+        
+        .badge-staff {
+            background: var(--qhw-gold);
+            color: var(--qhw-black);
+        }
+        
+        .badge-patient {
+            background: var(--qhw-cream);
+            color: var(--qhw-black);
+        }
+        
+        .badge-active {
+            background: var(--qhw-green);
+            color: var(--qhw-white);
+        }
+        
+        .badge-inactive {
+            background: var(--qhw-gray);
+            color: var(--qhw-white);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: var(--qhw-dark);
+            border: 3px solid var(--qhw-gold);
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--qhw-gold);
+            padding-bottom: 15px;
+        }
+        
+        .modal-header h2 {
+            color: var(--qhw-gold);
+            font-size: 1.8em;
+        }
+        
+        .close-modal {
+            background: var(--qhw-red);
+            color: var(--qhw-white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--qhw-gold);
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--qhw-gold);
+            border-radius: 8px;
+            font-size: 1em;
+            color: var(--qhw-white);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--qhw-cream);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .permission-item {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--qhw-gold);
+            padding: 10px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .permission-item input[type="checkbox"] {
+            width: auto;
+        }
+        
+        .permission-item label {
+            margin: 0;
+            color: var(--qhw-cream);
+            font-weight: normal;
+        }
+        
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .action-bar {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            table {
+                font-size: 0.9em;
+            }
+            
+            th, td {
+                padding: 10px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo-section">
+            <img src="/logo.webp" alt="QHW MEDSPA Logo" class="logo">
+            <div class="brand-name">QHW MEDSPA</div>
+            <div class="admin-badge">ADMIN - USER MANAGEMENT</div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="hero">
+            <h1>👥 User Management System</h1>
+            <p style="text-align: center; color: var(--qhw-cream); font-size: 1.1em;">
+                Manage users, roles, and permissions
+            </p>
+        </div>
+        
+        <div class="action-bar">
+            <div class="search-box">
+                <input type="text" id="searchUsers" placeholder="🔍 Search users by name, email, or username..." onkeyup="searchUsers()">
+            </div>
+            <button class="btn btn-primary" onclick="openCreateUserModal()">➕ Create New User</button>
+            <button class="btn btn-secondary" onclick="manageRoles()">🔐 Manage Roles & Permissions</button>
+        </div>
+        
+        <div class="users-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 40px;">
+                            Loading users...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Create/Edit User Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Create New User</h2>
+                <button class="close-modal" onclick="closeModal('userModal')">×</button>
+            </div>
+            
+            <form id="userForm">
+                <input type="hidden" id="userId">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Username *</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="firstName">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" id="lastName">
+                    </div>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <input type="password" id="password">
+                        <small style="color: var(--qhw-cream);">Leave blank to keep current password</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="phone">
+                    </div>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Role *</label>
+                        <select id="role" required onchange="toggleRoleFields()">
+                            <option value="">Select Role</option>
+                            <option value="admin">Administrator</option>
+                            <option value="physician">Physician/Doctor</option>
+                            <option value="clinician">Clinician/Nurse</option>
+                            <option value="staff">Office Staff</option>
+                            <option value="patient">Patient</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="staffFields" style="display: none;">
+                    <h3 style="color: var(--qhw-gold); margin: 20px 0 15px;">Staff Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Employee ID</label>
+                            <input type="text" id="employeeId">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Department</label>
+                            <input type="text" id="department">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Job Title</label>
+                            <input type="text" id="title">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>License Number</label>
+                            <input type="text" id="licenseNumber">
+                            <small style="color: var(--qhw-cream);">For physicians/clinicians</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; display: flex; gap: 15px;">
+                    <button type="submit" class="btn btn-primary">💾 Save User</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('userModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Roles & Permissions Modal -->
+    <div id="rolesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Manage Roles & Permissions</h2>
+                <button class="close-modal" onclick="closeModal('rolesModal')">×</button>
+            </div>
+            
+            <div class="form-group">
+                <label>Select Role:</label>
+                <select id="selectedRole" onchange="loadRolePermissions()">
+                    <option value="admin">Administrator</option>
+                    <option value="physician">Physician/Doctor</option>
+                    <option value="clinician">Clinician/Nurse</option>
+                    <option value="staff">Office Staff</option>
+                    <option value="patient">Patient</option>
+                </select>
+            </div>
+            
+            <h3 style="color: var(--qhw-gold); margin: 20px 0 15px;">Permissions for <span id="roleNameDisplay">Administrator</span></h3>
+            
+            <div id="permissionsContainer" class="permissions-grid">
+                Loading permissions...
+            </div>
+            
+            <div style="margin-top: 30px; display: flex; gap: 15px;">
+                <button class="btn btn-primary" onclick="saveRolePermissions()">💾 Save Permissions</button>
+                <button class="btn btn-secondary" onclick="closeModal('rolesModal')">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_URL = window.location.origin;
+        let allUsers = [];
+        let currentEditUserId = null;
+        
+        // Load all users on page load
+        window.addEventListener('load', function() {
+            loadUsers();
+        });
+        
+        async function loadUsers() {
+            try {
+                const response = await fetch(`${API_URL}/api/user-management/users`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    allUsers = data.users;
+                    displayUsers(allUsers);
+                } else {
+                    document.getElementById('usersTableBody').innerHTML = `
+                        <tr><td colspan="7" style="text-align: center; color: var(--qhw-red);">
+                            Error loading users: ${data.error}
+                        </td></tr>
+                    `;
+                }
+            } catch (error) {
+                document.getElementById('usersTableBody').innerHTML = `
+                    <tr><td colspan="7" style="text-align: center; color: var(--qhw-red);">
+                        Error: ${error.message}
+                    </td></tr>
+                `;
+            }
+        }
+        
+        function displayUsers(users) {
+            const tbody = document.getElementById('usersTableBody');
+            
+            if (users.length === 0) {
+                tbody.innerHTML = `
+                    <tr><td colspan="7" style="text-align: center; padding: 40px;">
+                        No users found. Click "Create New User" to add one.
+                    </td></tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td><strong>${user.username}</strong></td>
+                    <td>${user.first_name} ${user.last_name}</td>
+                    <td>${user.email}</td>
+                    <td><span class="badge badge-${user.role}">${user.role.toUpperCase()}</span></td>
+                    <td><span class="badge badge-${user.is_active ? 'active' : 'inactive'}">
+                        ${user.is_active ? 'ACTIVE' : 'INACTIVE'}
+                    </span></td>
+                    <td>${user.created_at ? new Date(user.created_at).toLocaleDateString() : 'N/A'}</td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85em;" 
+                                onclick="editUser(${user.id})">✏️ Edit</button>
+                        ${user.is_active ? 
+                            `<button class="btn btn-danger" style="padding: 6px 12px; font-size: 0.85em;" 
+                                    onclick="deactivateUser(${user.id})">🚫 Deactivate</button>` :
+                            `<button class="btn btn-success" style="padding: 6px 12px; font-size: 0.85em;" 
+                                    onclick="activateUser(${user.id})">✅ Activate</button>`
+                        }
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function searchUsers() {
+            const query = document.getElementById('searchUsers').value.toLowerCase();
+            const filtered = allUsers.filter(user => 
+                user.username.toLowerCase().includes(query) ||
+                user.email.toLowerCase().includes(query) ||
+                (user.first_name + ' ' + user.last_name).toLowerCase().includes(query)
+            );
+            displayUsers(filtered);
+        }
+        
+        function openCreateUserModal() {
+            currentEditUserId = null;
+            document.getElementById('modalTitle').textContent = 'Create New User';
+            document.getElementById('userForm').reset();
+            document.getElementById('userId').value = '';
+            document.getElementById('userModal').classList.add('active');
+        }
+        
+        function editUser(userId) {
+            const user = allUsers.find(u => u.id === userId);
+            if (!user) return;
+            
+            currentEditUserId = userId;
+            document.getElementById('modalTitle').textContent = 'Edit User';
+            document.getElementById('userId').value = user.id;
+            document.getElementById('username').value = user.username;
+            document.getElementById('email').value = user.email;
+            document.getElementById('firstName').value = user.first_name || '';
+            document.getElementById('lastName').value = user.last_name || '';
+            document.getElementById('phone').value = user.phone || '';
+            document.getElementById('role').value = user.role;
+            document.getElementById('employeeId').value = user.employee_id || '';
+            document.getElementById('department').value = user.department || '';
+            document.getElementById('title').value = user.title || '';
+            document.getElementById('licenseNumber').value = user.license_number || '';
+            document.getElementById('password').value = '';
+            
+            toggleRoleFields();
+            document.getElementById('userModal').classList.add('active');
+        }
+        
+        function toggleRoleFields() {
+            const role = document.getElementById('role').value;
+            const staffFields = document.getElementById('staffFields');
+            
+            if (role === 'admin' || role === 'physician' || role === 'clinician' || role === 'staff') {
+                staffFields.style.display = 'block';
+            } else {
+                staffFields.style.display = 'none';
+            }
+        }
+        
+        document.getElementById('userForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const userId = document.getElementById('userId').value;
+            const userData = {
+                username: document.getElementById('username').value,
+                email: document.getElementById('email').value,
+                first_name: document.getElementById('firstName').value,
+                last_name: document.getElementById('lastName').value,
+                phone: document.getElementById('phone').value,
+                role: document.getElementById('role').value,
+                employee_id: document.getElementById('employeeId').value,
+                department: document.getElementById('department').value,
+                title: document.getElementById('title').value,
+                license_number: document.getElementById('licenseNumber').value,
+                password: document.getElementById('password').value
+            };
+            
+            try {
+                let response;
+                if (userId) {
+                    // Update existing user
+                    response = await fetch(`${API_URL}/api/user-management/users/${userId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(userData)
+                    });
+                } else {
+                    // Create new user
+                    if (!userData.password) {
+                        alert('Password is required for new users');
+                        return;
+                    }
+                    response = await fetch(`${API_URL}/api/user-management/users`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(userData)
+                    });
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(data.message);
+                    closeModal('userModal');
+                    loadUsers();
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        });
+        
+        async function deactivateUser(userId) {
+            if (!confirm('Are you sure you want to deactivate this user?')) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/api/user-management/users/${userId}`, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('User deactivated successfully');
+                    loadUsers();
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+        
+        async function activateUser(userId) {
+            try {
+                const response = await fetch(`${API_URL}/api/user-management/users/${userId}/activate`, {
+                    method: 'PUT'
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('User activated successfully');
+                    loadUsers();
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+        
+        function manageRoles() {
+            document.getElementById('rolesModal').classList.add('active');
+            loadRolePermissions();
+        }
+        
+        async function loadRolePermissions() {
+            const role = document.getElementById('selectedRole').value;
+            document.getElementById('roleNameDisplay').textContent = 
+                role.charAt(0).toUpperCase() + role.slice(1);
+            
+            try {
+                const response = await fetch(`${API_URL}/api/user-management/roles/${role}/permissions`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayPermissions(data.permissions);
+                }
+            } catch (error) {
+                document.getElementById('permissionsContainer').innerHTML = 
+                    `<p style="color: var(--qhw-red);">Error loading permissions</p>`;
+            }
+        }
+        
+        function displayPermissions(permissions) {
+            const allPermissions = [
+                'manage_users', 'manage_roles', 'view_all_patients', 'edit_all_patients',
+                'manage_appointments', 'manage_documents', 'manage_payments', 'view_reports',
+                'manage_settings', 'manage_staff', 'approve_refills', 'send_messages',
+                'view_assigned_patients', 'edit_assigned_patients', 'view_appointments',
+                'view_documents', 'view_lab_results', 'prescribe_medications', 'approve_forms',
+                'view_forms', 'request_refills', 'process_payments', 'basic_patient_info',
+                'view_own_data', 'book_appointments', 'upload_documents', 'make_payments',
+                'submit_forms', 'view_own_progress'
+            ];
+            
+            const container = document.getElementById('permissionsContainer');
+            container.innerHTML = allPermissions.map(perm => `
+                <div class="permission-item">
+                    <input type="checkbox" id="perm_${perm}" value="${perm}" 
+                           ${permissions.includes(perm) ? 'checked' : ''}>
+                    <label for="perm_${perm}">${perm.replace(/_/g, ' ').toUpperCase()}</label>
+                </div>
+            `).join('');
+        }
+        
+        async function saveRolePermissions() {
+            const role = document.getElementById('selectedRole').value;
+            const checkboxes = document.querySelectorAll('#permissionsContainer input[type="checkbox"]:checked');
+            const permissions = Array.from(checkboxes).map(cb => cb.value);
+            
+            try {
+                const response = await fetch(`${API_URL}/api/user-management/roles/${role}/permissions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ permissions })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Permissions updated successfully');
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+    </script>
+</body>
+</html>
+

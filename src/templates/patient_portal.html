@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QHW MEDSPA - Patient Portal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --qhw-gold: #D4AF37;
+            --qhw-cream: #F5F5DC;
+            --qhw-dark: #1a1a1a;
+            --qhw-black: #000000;
+            --qhw-white: #ffffff;
+            --qhw-gray: #333333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--qhw-black) 0%, var(--qhw-gray) 100%);
+            min-height: 100vh;
+            color: var(--qhw-white);
+        }
+        
+        .top-bar {
+            background: var(--qhw-black);
+            border-bottom: 2px solid var(--qhw-gold);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo {
+            height: 60px;
+            width: auto;
+        }
+        
+        .brand-name {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--qhw-white);
+            letter-spacing: 2px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .welcome-text {
+            color: var(--qhw-cream);
+            font-size: 1.1em;
+        }
+        
+        .btn-logout {
+            background: var(--qhw-gold);
+            color: var(--qhw-black);
+            padding: 8px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(26, 26, 26, 0.8) 100%);
+            border: 2px solid var(--qhw-gold);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 2.2em;
+            color: var(--qhw-gold);
+            margin-bottom: 10px;
+        }
+        
+        .hero p {
+            font-size: 1.2em;
+            color: var(--qhw-cream);
+            font-style: italic;
+        }
+        
+        .tabs {
+            display: flex;
+            background: var(--qhw-dark);
+            border: 2px solid var(--qhw-gold);
+            border-radius: 10px 10px 0 0;
+            overflow-x: auto;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 15px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--qhw-cream);
+            transition: all 0.3s;
+            white-space: nowrap;
+            flex: 1 1 auto;
+            min-width: 150px;
+        }
+        
+        .tab:hover { 
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--qhw-gold);
+        }
+        
+        .tab.active {
+            background: var(--qhw-gold);
+            color: var(--qhw-black);
+            font-weight: 700;
+        }
+        
+        .tab-content { 
+            display: none; 
+            background: var(--qhw-dark);
+            border: 2px solid var(--qhw-gold);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            padding: 30px;
+        }
+        
+        .tab-content.active { display: block; }
+        
+        .section {
+            background: rgba(26, 26, 26, 0.6);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--qhw-gold);
+        }
+        
+        .section h3 {
+            color: var(--qhw-gold);
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            border-bottom: 2px solid var(--qhw-gold);
+            padding-bottom: 10px;
+        }
+        
+        .form-group { margin-bottom: 20px; }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--qhw-gold);
+            font-weight: 600;
+        }
+        
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--qhw-gold);
+            border-radius: 8px;
+            font-size: 1em;
+            color: var(--qhw-white);
+        }
+        
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--qhw-cream);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .form-group textarea { 
+            min-height: 100px; 
+            resize: vertical;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .btn-primary {
+            background: var(--qhw-gold);
+            color: var(--qhw-black);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--qhw-cream);
+            border: 2px solid var(--qhw-gold);
+        }
+        
+        .card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--qhw-gold);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .card h4 {
+            color: var(--qhw-gold);
+            margin-bottom: 10px;
+        }
+        
+        .card p {
+            color: var(--qhw-cream);
+            line-height: 1.6;
+        }
+        
+        .message-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--qhw-gold);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+        
+        .message-box.unread {
+            background: rgba(212, 175, 55, 0.1);
+            border-left-color: var(--qhw-cream);
+        }
+        
+        .chat-container {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--qhw-gold);
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .message {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            max-width: 80%;
+        }
+        
+        .message.user {
+            background: linear-gradient(135deg, var(--qhw-gold) 0%, var(--qhw-cream) 100%);
+            color: var(--qhw-black);
+            margin-left: auto;
+            text-align: right;
+        }
+        
+        .message.assistant {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--qhw-white);
+            margin-right: auto;
+            border: 1px solid var(--qhw-gold);
+        }
+        
+        .file-upload {
+            border: 2px dashed var(--qhw-gold);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-style: solid;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--qhw-cream);
+            margin-top: 40px;
+            border-top: 2px solid var(--qhw-gold);
+        }
+        
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo-section">
+            <img src="/logo.webp" alt="QHW MEDSPA Logo" class="logo">
+            <div class="brand-name">QHW MEDSPA</div>
+        </div>
+        <div class="user-info">
+            <span class="welcome-text">Welcome, <span id="patientName">Patient</span></span>
+            <button class="btn-logout">Logout</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="hero">
+            <h1>Your Personal Health Portal</h1>
+            <p>Look Good • Feel Good • Live Good</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('appointments')">📅 Appointments</button>
+            <button class="tab" onclick="showTab('messages')">💬 Messages</button>
+            <button class="tab" onclick="showTab('documents')">📄 Documents</button>
+            <button class="tab" onclick="showTab('progress')">📈 My Progress</button>
+            <button class="tab" onclick="showTab('payments')">💳 Payments</button>
+            <button class="tab" onclick="showTab('forms')">📋 Forms</button>
+            <button class="tab" onclick="showTab('ai')">🤖 AI Assistant</button>
+        </div>
+        
+        <!-- Appointments Tab -->
+        <div id="appointments" class="tab-content active">
+            <div class="section">
+                <h3>📅 Book an Appointment</h3>
+                <div class="form-group">
+                    <label>Appointment Type:</label>
+                    <select id="apptType">
+                        <option>Consultation</option>
+                        <option>Botox/Fillers</option>
+                        <option>Weight Loss</option>
+                        <option>Follow-up</option>
+                        <option>Lab Work</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Date:</label>
+                    <input type="date" id="apptDate">
+                </div>
+                <div class="form-group">
+                    <label>Preferred Time:</label>
+                    <input type="time" id="apptTime">
+                </div>
+                <div class="form-group">
+                    <label>Notes:</label>
+                    <textarea id="apptNotes" placeholder="Any specific concerns or requests..."></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="bookAppointment()">Book Appointment</button>
+            </div>
+            
+            <div class="section">
+                <h3>My Upcoming Appointments</h3>
+                <div id="upcomingAppointments">
+                    <p style="color: var(--qhw-cream);">Loading appointments...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Messages Tab -->
+        <div id="messages" class="tab-content">
+            <div class="section">
+                <h3>💬 Send a Message</h3>
+                <div class="form-group">
+                    <label>To:</label>
+                    <select id="msgRecipient">
+                        <option value="medical_assistant">Medical Assistant</option>
+                        <option value="provider">Provider/Doctor</option>
+                        <option value="office_staff">Office Staff</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Subject:</label>
+                    <input type="text" id="msgSubject" placeholder="Medication refill, question about treatment, etc.">
+                </div>
+                <div class="form-group">
+                    <label>Message:</label>
+                    <textarea id="msgBody" placeholder="Type your message here..."></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="sendMessage()">Send Message</button>
+            </div>
+            
+            <div class="section">
+                <h3>My Messages</h3>
+                <div id="messagesList">
+                    <p style="color: var(--qhw-cream);">Loading messages...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Documents Tab -->
+        <div id="documents" class="tab-content">
+            <div class="section">
+                <h3>📄 Upload Documents</h3>
+                <div class="form-group">
+                    <label>Document Type:</label>
+                    <select id="docType">
+                        <option>Medical Records</option>
+                        <option>Insurance Card</option>
+                        <option>ID/Driver's License</option>
+                        <option>Lab Results</option>
+                        <option>Prescription</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                    <p style="color: var(--qhw-gold); font-size: 1.2em; margin-bottom: 10px;">📁 Click to Upload File</p>
+                    <p style="color: var(--qhw-cream); font-size: 0.9em;">Supported: PDF, JPG, PNG, DOC</p>
+                    <input type="file" id="fileInput" style="display: none;" onchange="uploadDocument()">
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>My Documents</h3>
+                <div id="documentsList">
+                    <p style="color: var(--qhw-cream);">Loading documents...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Tab -->
+        <div id="progress" class="tab-content">
+            <div class="section">
+                <h3>📈 My Progress</h3>
+                <div id="progressData">
+                    <p style="color: var(--qhw-cream);">Loading your progress data...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payments Tab -->
+        <div id="payments" class="tab-content">
+            <div class="section">
+                <h3>💳 Make a Payment</h3>
+                <div class="form-group">
+                    <label>Amount:</label>
+                    <input type="number" id="paymentAmount" placeholder="0.00" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Payment Method:</label>
+                    <select id="paymentMethod">
+                        <option>Credit Card</option>
+                        <option>Debit Card</option>
+                        <option>HSA/FSA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Card Number:</label>
+                    <input type="text" id="cardNumber" placeholder="**** **** **** ****" maxlength="19">
+                </div>
+                <button class="btn btn-primary" onclick="makePayment()">Process Payment</button>
+            </div>
+            
+            <div class="section">
+                <h3>Payment History</h3>
+                <div id="paymentHistory">
+                    <p style="color: var(--qhw-cream);">Loading payment history...</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Saved Payment Methods</h3>
+                <div id="savedPayments">
+                    <p style="color: var(--qhw-cream);">No saved payment methods</p>
+                </div>
+                <button class="btn btn-secondary" onclick="addPaymentMethod()">Add Payment Method</button>
+            </div>
+        </div>
+        
+        <!-- Forms Tab -->
+        <div id="forms" class="tab-content">
+            <div class="section">
+                <h3>📋 Available Forms</h3>
+                <div class="card">
+                    <h4>Medical History Form</h4>
+                    <p>Complete your medical history for better care</p>
+                    <button class="btn btn-primary" onclick="openForm('medical_history')">Fill Out Form</button>
+                </div>
+                <div class="card">
+                    <h4>Consent Form</h4>
+                    <p>Treatment consent and authorization</p>
+                    <button class="btn btn-primary" onclick="openForm('consent')">Fill Out Form</button>
+                </div>
+                <div class="card">
+                    <h4>Medication Refill Request</h4>
+                    <p>Request a refill for your prescriptions</p>
+                    <button class="btn btn-primary" onclick="openForm('refill')">Request Refill</button>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>My Submitted Forms</h3>
+                <div id="submittedForms">
+                    <p style="color: var(--qhw-cream);">Loading forms...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- AI Assistant Tab -->
+        <div id="ai" class="tab-content">
+            <div class="section">
+                <h3>🤖 AI Health Assistant</h3>
+                <p style="color: var(--qhw-cream); margin-bottom: 15px;">Ask questions about treatments, procedures, or general health information.</p>
+                <div class="form-group">
+                    <textarea id="aiMessage" placeholder="Ask about Botox, weight loss programs, skin treatments, or any health questions..."></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="sendAIMessage()">Send Message</button>
+                <div id="chatContainer" class="chat-container" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p style="font-size: 1.2em; color: var(--qhw-gold); margin-bottom: 10px;">Look Good • Feel Good • Live Good</p>
+        <p><strong>QHW MEDSPA</strong><br>
+        Phone: (801) 930-9381 | Email: QUINTESSENCEHW@GMAIL.COM</p>
+    </div>
+    
+    <script>
+        const API_URL = window.location.origin;
+        const PATIENT_ID = 1; // In production, this would come from login session
+        
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        async function bookAppointment() {
+            const type = document.getElementById('apptType').value;
+            const date = document.getElementById('apptDate').value;
+            const time = document.getElementById('apptTime').value;
+            const notes = document.getElementById('apptNotes').value;
+            
+            if (!date || !time) {
+                alert('Please select date and time');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/api/appointments`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        patient_id: PATIENT_ID,
+                        appointment_type: type,
+                        appointment_date: `${date}T${time}`,
+                        notes: notes
+                    })
+                });
+                const data = await response.json();
+                alert('Appointment booked successfully!');
+                loadAppointments();
+            } catch (error) {
+                alert('Error booking appointment: ' + error.message);
+            }
+        }
+        
+        async function sendMessage() {
+            const recipient = document.getElementById('msgRecipient').value;
+            const subject = document.getElementById('msgSubject').value;
+            const body = document.getElementById('msgBody').value;
+            
+            if (!subject || !body) {
+                alert('Please fill in subject and message');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/api/patient-portal/messages`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        patient_id: PATIENT_ID,
+                        sender_type: 'patient',
+                        sender_name: 'Patient',
+                        recipient_type: recipient,
+                        subject: subject,
+                        message: body
+                    })
+                });
+                const data = await response.json();
+                alert('Message sent successfully!');
+                document.getElementById('msgSubject').value = '';
+                document.getElementById('msgBody').value = '';
+                loadMessages();
+            } catch (error) {
+                alert('Error sending message: ' + error.message);
+            }
+        }
+        
+        async function uploadDocument() {
+            const type = document.getElementById('docType').value;
+            const file = document.getElementById('fileInput').files[0];
+            
+            if (!file) return;
+            
+            // In production, upload file to server/S3
+            try {
+                const response = await fetch(`${API_URL}/api/patient-portal/documents/upload`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        patient_id: PATIENT_ID,
+                        document_type: type,
+                        file_name: file.name,
+                        file_size: file.size
+                    })
+                });
+                const data = await response.json();
+                alert('Document uploaded successfully!');
+                loadDocuments();
+            } catch (error) {
+                alert('Error uploading document: ' + error.message);
+            }
+        }
+        
+        async function makePayment() {
+            const amount = document.getElementById('paymentAmount').value;
+            const method = document.getElementById('paymentMethod').value;
+            const cardNumber = document.getElementById('cardNumber').value;
+            
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/api/patient-portal/payments`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        patient_id: PATIENT_ID,
+                        amount: parseFloat(amount),
+                        payment_method: method,
+                        card_last_four: cardNumber.slice(-4)
+                    })
+                });
+                const data = await response.json();
+                alert('Payment processed successfully!');
+                document.getElementById('paymentAmount').value = '';
+                document.getElementById('cardNumber').value = '';
+                loadPayments();
+            } catch (error) {
+                alert('Error processing payment: ' + error.message);
+            }
+        }
+        
+        async function sendAIMessage() {
+            const message = document.getElementById('aiMessage').value;
+            if (!message) return;
+            
+            const chatContainer = document.getElementById('chatContainer');
+            chatContainer.innerHTML += `<div class="message user">${message}</div>`;
+            
+            try {
+                const response = await fetch(`${API_URL}/api/ai/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: message,
+                        location_id: 'sTlvBmkmprvkMvPdOFsT'
+                    })
+                });
+                const data = await response.json();
+                chatContainer.innerHTML += `<div class="message assistant">${data.ai_response || JSON.stringify(data)}</div>`;
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+                document.getElementById('aiMessage').value = '';
+            } catch (error) {
+                chatContainer.innerHTML += `<div class="message assistant">Error: ${error.message}</div>`;
+            }
+        }
+        
+        function openForm(formType) {
+            alert(`Opening ${formType} form...`);
+            // In production, open form in modal or new page
+        }
+        
+        function addPaymentMethod() {
+            alert('Add payment method functionality');
+        }
+        
+        async function loadAppointments() {
+            // Load appointments from API
+        }
+        
+        async function loadMessages() {
+            // Load messages from API
+        }
+        
+        async function loadDocuments() {
+            // Load documents from API
+        }
+        
+        async function loadPayments() {
+            // Load payments from API
+        }
+        
+        // Load data on page load
+        window.addEventListener('load', function() {
+            loadAppointments();
+            loadMessages();
+            loadDocuments();
+            loadPayments();
+        });
+    </script>
+</body>
+</html>
+

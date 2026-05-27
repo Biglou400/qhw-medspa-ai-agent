@@ -1,0 +1,19 @@
+[Unit]
+Description=QHW MEDSPA AI Agent - Health Monitor
+After=network.target qhw-medspa.service
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/qhw_medspa_ai_agent
+ExecStart=/home/ubuntu/qhw_medspa_ai_agent/monitor_daemon.sh
+Restart=always
+RestartSec=10
+
+StandardOutput=append:/home/ubuntu/qhw_medspa_ai_agent/logs/monitor_systemd.log
+StandardError=append:/home/ubuntu/qhw_medspa_ai_agent/logs/monitor_systemd_error.log
+
+[Install]
+WantedBy=multi-user.target
+
